@@ -18,9 +18,10 @@ function productionTargets() {
   const root = path.resolve(original.root || REPO_ROOT);
   const targets = [
     path.join(REPO_ROOT, "data/store.json"),
-    path.join(REPO_ROOT, "vault/projects"),
+    path.join(REPO_ROOT, "vault"),
     path.resolve(root, original.data || "data/store.json"),
-    path.resolve(root, original.vault || "vault/projects")
+    path.resolve(root, original.vault || "vault/projects"),
+    path.join(path.dirname(path.resolve(root, original.vault || "vault/projects")), "_archive")
   ];
   return [...new Set(targets)];
 }
@@ -97,7 +98,62 @@ try {
   const entries = listEntries(project.slug, "design");
   assert(entries.some((entry) => entry.id === routed.entry.id));
 
-  // T006: prove production data is unchanged.
+  // 002 US1: deleting a project archives its vault folder.
+  const { deleteProject, listOrphanVaults, archiveOrphanVaults, VAULT_ROOT, ARCHIVE_ROOT } = store;
+  const listFiles = (dir) => Object.keys(walk(dir, dir, {})).sort();
+  const lastAudit = () => JSON.parse(fs.readFileSync(sandbox.dataFile, "utf8")).auditLogs[0];
+
+  const doomed = createProject({ name: "Archive Me" });
+  createInbox(doomed.slug, { source: "test", sourceAi: "codex", rawContent: "アーカイブ確認" });
+  const doomedDir = path.join(VAULT_ROOT, doomed.slug);
+  const filesBefore = listFiles(doomedDir);
+  assert(filesBefore.length > 0);
+  const deleted = deleteProject(doomed.slug);
+  assert.equal(fs.existsSync(doomedDir), false, "project folder should be gone after delete");
+  assert.match(deleted.archivedTo, /^_archive\/archive-me-\d{8}T\d{6}Z/);
+  const archivedDir = path.join(path.dirname(VAULT_ROOT), deleted.archivedTo);
+  assert.deepStrictEqual(listFiles(archivedDir), filesBefore, "archive must keep every file");
+  assert.equal(lastAudit().action, "project.delete");
+  assert.equal(lastAudit().detail.archivedTo, deleted.archivedTo);
+
+  const doomedAgain = createProject({ name: "Archive Me" });
+  const deletedAgain = deleteProject(doomedAgain.slug);
+  assert.notEqual(deletedAgain.archivedTo, deleted.archivedTo, "second archive must not overwrite the first");
+  assert(fs.existsSync(archivedDir));
+
+  const folderless = createProject({ name: "No Folder" });
+  fs.rmSync(path.join(VAULT_ROOT, folderless.slug), { recursive: true, force: true });
+  assert.equal(deleteProject(folderless.slug).archivedTo, null);
+
+  // 002 US2: a new project never reuses a leftover folder.
+  fs.mkdirSync(path.join(VAULT_ROOT, "collide"), { recursive: true });
+  fs.writeFileSync(path.join(VAULT_ROOT, "collide", "old.md"), "old\n");
+  const collide = createProject({ name: "collide" });
+  assert.equal(collide.slug, "collide-2");
+  assert.equal(fs.existsSync(path.join(VAULT_ROOT, collide.slug, "old.md")), false);
+  assert.equal(createProject({ name: "fresh name" }).slug, "fresh-name");
+
+  // 002 US3: orphan folders are listed and archived once, live projects untouched.
+  for (const name of ["orphan-a", "orphan-b"]) {
+    fs.mkdirSync(path.join(VAULT_ROOT, name, "inbox"), { recursive: true });
+    fs.writeFileSync(path.join(VAULT_ROOT, name, "inbox", "note.md"), `${name}\n`);
+  }
+  const liveDir = path.join(VAULT_ROOT, project.slug);
+  const liveFiles = listFiles(liveDir);
+  assert.deepStrictEqual(
+    listOrphanVaults().map((orphan) => orphan.slug),
+    ["collide", "orphan-a", "orphan-b"]
+  );
+  const archivedOrphans = archiveOrphanVaults();
+  assert.equal(archivedOrphans.length, 3);
+  assert.deepStrictEqual(listOrphanVaults(), []);
+  assert.deepStrictEqual(listFiles(liveDir), liveFiles, "live project folder must not change");
+  const audits = JSON.parse(fs.readFileSync(sandbox.dataFile, "utf8")).auditLogs;
+  assert.equal(audits.filter((log) => log.action === "vault.archive_orphan").length, 3);
+  assert.deepStrictEqual(archiveOrphanVaults(), [], "second run must be a no-op");
+  assert(fs.readdirSync(ARCHIVE_ROOT).length >= 5);
+
+  // 001: prove production data is unchanged.
   const changed = changedTargets(before, fingerprint(targets));
   assert.deepStrictEqual(changed, [], `Production data changed during check: ${changed.join(", ")}`);
 

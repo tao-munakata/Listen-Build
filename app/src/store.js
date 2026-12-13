@@ -6,6 +6,7 @@ const { classifyText, tagToCategory } = require("../../packages/core/classifier"
 const ROOT = path.resolve(process.env.AI_DEV_OS_ROOT || path.join(__dirname, "../.."));
 const DATA_FILE = path.resolve(ROOT, process.env.AI_DEV_OS_DATA || "data/store.json");
 const VAULT_ROOT = path.resolve(ROOT, process.env.AI_DEV_OS_VAULT || "vault/projects");
+const ARCHIVE_ROOT = path.join(path.dirname(VAULT_ROOT), "_archive");
 
 const WINDOW_DIRS = {
   idea: "1_idea",
@@ -67,6 +68,43 @@ function audit(store, actor, action, targetType, targetId, detail = {}) {
 
 function projectPath(slug) {
   return path.join(VAULT_ROOT, slug);
+}
+
+function countFiles(dir) {
+  let count = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) count += countFiles(path.join(dir, entry.name));
+    else if (entry.isFile()) count += 1;
+  }
+  return count;
+}
+
+function archiveStamp() {
+  return now().replace(/[-:]/g, "").replace(/\..+/, "Z");
+}
+
+// Moves a project's vault folder into ARCHIVE_ROOT. Returns null when there is no folder.
+function archiveProjectVault(slug) {
+  const source = projectPath(slug);
+  if (!fs.existsSync(source)) return null;
+  try {
+    ensureDir(ARCHIVE_ROOT);
+    const base = `${slug}-${archiveStamp()}`;
+    let name = base;
+    let counter = 2;
+    while (fs.existsSync(path.join(ARCHIVE_ROOT, name))) name = `${base}-${counter++}`;
+    const target = path.join(ARCHIVE_ROOT, name);
+    fs.renameSync(source, target);
+    return {
+      source,
+      target,
+      archivedTo: path.relative(path.dirname(VAULT_ROOT), target).split(path.sep).join("/")
+    };
+  } catch (error) {
+    throw Object.assign(new Error(`案件フォルダをアーカイブに移動できませんでした: ${error.message}`), {
+      statusCode: 500
+    });
+  }
 }
 
 function ensureProjectVault(project) {
@@ -160,7 +198,7 @@ function createProject(input) {
   const baseSlug = slugify(input.slug || input.name);
   let slug = baseSlug;
   let counter = 2;
-  while (store.projects.some((project) => project.slug === slug)) {
+  while (store.projects.some((project) => project.slug === slug) || fs.existsSync(projectPath(slug))) {
     slug = `${baseSlug}-${counter++}`;
   }
   const createdAt = now();
@@ -187,12 +225,49 @@ function deleteProject(projectRef) {
   const idx = store.projects.findIndex((p) => p.id === projectRef || p.slug === projectRef);
   if (idx === -1) throw Object.assign(new Error("Project not found"), { statusCode: 404 });
   const project = store.projects[idx];
+  // Archive first: if the move fails, nothing in the store changes.
+  const archive = archiveProjectVault(project.slug);
+  const archivedTo = archive ? archive.archivedTo : null;
   store.projects.splice(idx, 1);
   store.entries = store.entries.filter((e) => e.projectId !== project.id);
   store.inbox = store.inbox.filter((m) => m.projectId !== project.id);
-  audit(store, "human", "project.delete", "project", project.id, { slug: project.slug });
-  writeJson(store);
-  return { ok: true, slug: project.slug };
+  audit(store, "human", "project.delete", "project", project.id, { slug: project.slug, archivedTo });
+  try {
+    writeJson(store);
+  } catch (error) {
+    if (archive) fs.renameSync(archive.target, archive.source);
+    throw error;
+  }
+  return { ok: true, slug: project.slug, archivedTo };
+}
+
+function listOrphanVaults() {
+  if (!fs.existsSync(VAULT_ROOT)) return [];
+  const slugs = new Set(readJson().projects.map((project) => project.slug));
+  return fs
+    .readdirSync(VAULT_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !slugs.has(entry.name))
+    .map((entry) => ({ slug: entry.name, fileCount: countFiles(path.join(VAULT_ROOT, entry.name)) }))
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+function archiveOrphanVaults() {
+  const orphans = listOrphanVaults();
+  if (orphans.length === 0) return [];
+  const store = readJson();
+  const results = [];
+  try {
+    for (const orphan of orphans) {
+      const archive = archiveProjectVault(orphan.slug);
+      if (!archive) continue;
+      const detail = { slug: orphan.slug, archivedTo: archive.archivedTo, fileCount: orphan.fileCount };
+      audit(store, "human", "vault.archive_orphan", "vault", orphan.slug, detail);
+      results.push(detail);
+    }
+  } finally {
+    if (results.length) writeJson(store);
+  }
+  return results;
 }
 
 function findProject(store, projectRef) {
@@ -837,7 +912,11 @@ module.exports = {
   ROOT,
   DATA_FILE,
   VAULT_ROOT,
+  ARCHIVE_ROOT,
   WINDOW_DIRS,
+  archiveProjectVault,
+  listOrphanVaults,
+  archiveOrphanVaults,
   classifyText,
   createProject,
   deleteProject,

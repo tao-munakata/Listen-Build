@@ -120,7 +120,7 @@ function renderProjects() {
     button.addEventListener("click", async (event) => {
       event.stopPropagation();
       const name = button.dataset.projectName;
-      if (!confirm(`「${name}」を削除しますか？\nエントリーとInboxもすべて削除されます。`)) return;
+      if (!confirm(`「${name}」を削除しますか？\nエントリーとInboxは一覧から削除され、Markdown記録はアーカイブ（vault/_archive）に保管されます。`)) return;
       const projectId = button.dataset.deleteProject;
       await api(`/api/projects/${projectId}`, { method: "DELETE" });
       if (state.selectedProject === projectId) state.selectedProject = null;
