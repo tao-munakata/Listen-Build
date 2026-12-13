@@ -26,7 +26,8 @@ ls -d "${TMPDIR:-/tmp}"/listenbuild-check-* 2>/dev/null | wc -l   # 実行後に
 
 ## シナリオ 3: 検証が機能している（US2 / SC-003）
 
-1. `packages/core/classifier.js` の DESIGN 判定を一時的に無効化する（例: キーワードを変更）
+1. `packages/core/classifier.js` の DESIGN の `words` 配列を**丸ごと**ダミー（例: `["__broken__"]`）に置き換える
+   （テスト文は「設計」「構成」なども含むため、一部のキーワード削除では DESIGN 判定のまま成功してしまう）
 2. `npm run check` → 失敗し、終了コードが 0 以外であること
 3. シナリオ 2 を実行 → 一時データ 0 件（失敗時も片付く）
 4. 変更を `git checkout -- packages/core/classifier.js` で戻し、`npm run check` が成功すること

@@ -68,3 +68,13 @@
 - GitHub (`tao-munakata/Listen-Build`) へ push 完了
 - サーバー再起動確認
 - 残タスク：複数端末対応、本番環境デプロイ
+
+## 2026-12-14 セッション記録（Spec Kit 導入・001 スモークチェック本番データ分離）
+- バックアップ：tar.gz（`~/ai/ListenBuild-backup-20261214.tar.gz`）、タグ `pre-speckit-20261214`、ブランチ `backup/pre-speckit-20261214`
+- Spec Kit 1.5.0 導入（Claude Code 連携）、constitution v1.0.0 制定（`.specify/memory/constitution.md`）
+- 機能 001（ブランチ `001-isolate-smoke-test`、`specs/001-isolate-smoke-test/`）：
+  `npm run check` が OS 一時領域の専用サンドボックスで動作し、本番の `data/store.json`・`vault/projects/` を変更しないよう改修。
+  書き込み前の保存先ガード、実行前後の本番データ SHA-256 比較、終了時の一時領域削除を追加
+- 検証：10回連続実行・環境変数指定時とも本番データ差分ゼロ、分類破壊時に失敗（exit 1）、一時データ残存ゼロ
+- 変更ファイル：app/src/smoke-test.js、HANDOFF.md、specs/001-isolate-smoke-test/
+- 残タスク：過去の Smoke Test 残骸（store.json 内の案件、`vault/projects/smoke-test-*`）の掃除を判断、Codex 連携追加、複数端末対応・本番デプロイ

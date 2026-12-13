@@ -26,7 +26,7 @@ description: "Task list for 001-isolate-smoke-test"
 
 **Purpose**: 着手前の現状把握
 
-- [ ] T001 着手前の本番データ指紋（`data/store.json` と `vault/projects/` 配下全ファイルのハッシュ一覧）を scratch に保存する（quickstart.md シナリオ 1 の before 部分）。**修正前の `npm run check` は実行しない**（本番に Smoke Test 案件が増えるため、憲章 原則 I）
+- [X] T001 着手前の本番データ指紋（`data/store.json` と `vault/projects/` 配下全ファイルのハッシュ一覧）を scratch に保存する（quickstart.md シナリオ 1 の before 部分）。**修正前の `npm run check` は実行しない**（本番に Smoke Test 案件が増えるため、憲章 原則 I）
 
 ---
 
@@ -36,9 +36,9 @@ description: "Task list for 001-isolate-smoke-test"
 
 **⚠️ CRITICAL**: このフェーズが終わるまで、チェックは本番に書き込む可能性がある
 
-- [ ] T002 `app/src/smoke-test.js` の先頭で、`require("./store")` より前に、上書き前の `process.env.AI_DEV_OS_ROOT` / `AI_DEV_OS_DATA` / `AI_DEV_OS_VAULT` を退避し、保護対象パス一覧（data-model.md `ProductionFingerprint.targets`: 既定の `<repo>/data/store.json`・`<repo>/vault/projects` と、退避した環境変数が指す保存先）を解決する
-- [ ] T003 `app/src/smoke-test.js` で `fs.mkdtempSync(path.join(os.tmpdir(), "listenbuild-check-"))` により一時ディレクトリを作成し、data-model.md `CheckSandbox.dataFile` / `CheckSandbox.vaultRoot` の絶対パスを `process.env.AI_DEV_OS_DATA` / `AI_DEV_OS_VAULT` に無条件で設定してから `require("./store")` する（research.md R1）
-- [ ] T004 `app/src/smoke-test.js` で、`require` 直後・最初の書き込み前に `store.DATA_FILE === CheckSandbox.dataFile` かつ `store.VAULT_ROOT === CheckSandbox.vaultRoot` を検証し、不一致なら一時領域外である旨のエラーで終了コード非0にする（data-model.md `CheckSandbox` 検証ルール、contracts/check-command.md「保存先ガード失敗」）
+- [X] T002 `app/src/smoke-test.js` の先頭で、`require("./store")` より前に、上書き前の `process.env.AI_DEV_OS_ROOT` / `AI_DEV_OS_DATA` / `AI_DEV_OS_VAULT` を退避し、保護対象パス一覧（data-model.md `ProductionFingerprint.targets`: 既定の `<repo>/data/store.json`・`<repo>/vault/projects` と、退避した環境変数が指す保存先）を解決する
+- [X] T003 `app/src/smoke-test.js` で `fs.mkdtempSync(path.join(os.tmpdir(), "listenbuild-check-"))` により一時ディレクトリを作成し、data-model.md `CheckSandbox.dataFile` / `CheckSandbox.vaultRoot` の絶対パスを `process.env.AI_DEV_OS_DATA` / `AI_DEV_OS_VAULT` に無条件で設定してから `require("./store")` する（research.md R1）
+- [X] T004 `app/src/smoke-test.js` で、`require` 直後・最初の書き込み前に `store.DATA_FILE === CheckSandbox.dataFile` かつ `store.VAULT_ROOT === CheckSandbox.vaultRoot` を検証し、不一致なら一時領域外である旨のエラーで終了コード非0にする（data-model.md `CheckSandbox` 検証ルール、contracts/check-command.md「保存先ガード失敗」）
 
 **Checkpoint**: チェックの書き込み先が一時領域に限定された
 
@@ -50,9 +50,9 @@ description: "Task list for 001-isolate-smoke-test"
 
 **Independent Test**: quickstart.md シナリオ 1（10回連続実行して before/after 比較で差分ゼロ）
 
-- [ ] T005 [US1] `app/src/smoke-test.js` に本番指紋関数を実装する: data-model.md `ProductionFingerprint.targets` の各パスについて、ファイルなら SHA-256、ディレクトリなら配下全ファイルの「相対パス → SHA-256」、存在しなければ `null` を返す（`ProductionFingerprint.files`）。読み取りのみ
-- [ ] T006 [US1] `app/src/smoke-test.js` で、一時保存先作成前に指紋を取得し、検証処理の後に再取得して `assert.deepStrictEqual` で比較する。不一致時は変化したパスがわかるメッセージで失敗させる（contracts/check-command.md「本番データの指紋不一致」）
-- [ ] T007 [US1] quickstart.md シナリオ 1 とシナリオ 4（環境変数で本番パスを指定して実行）を実施し、本番データの差分ゼロを確認する
+- [X] T005 [US1] `app/src/smoke-test.js` に本番指紋関数を実装する: data-model.md `ProductionFingerprint.targets` の各パスについて、ファイルなら SHA-256、ディレクトリなら配下全ファイルの「相対パス → SHA-256」、存在しなければ `null` を返す（`ProductionFingerprint.files`）。読み取りのみ
+- [X] T006 [US1] `app/src/smoke-test.js` で、一時保存先作成前に指紋を取得し、検証処理の後に再取得して `assert.deepStrictEqual` で比較する。不一致時は変化したパスがわかるメッセージで失敗させる（contracts/check-command.md「本番データの指紋不一致」）
+- [X] T007 [US1] quickstart.md シナリオ 1 とシナリオ 4（環境変数で本番パスを指定して実行）を実施し、本番データの差分ゼロを確認する
 
 **Checkpoint**: US1 単独で価値あり（本番データ保護）
 
@@ -64,8 +64,8 @@ description: "Task list for 001-isolate-smoke-test"
 
 **Independent Test**: quickstart.md シナリオ 3（分類を壊すと失敗、戻すと成功）
 
-- [ ] T008 [US2] `app/src/smoke-test.js` で既存の4段階アサーション（createProject → createInbox の `classifiedTag === "DESIGN"` → routeInbox の `category === "design"` → listEntries に含まれる）を変更せずに維持し、成功時の出力 `Smoke test passed` と終了コード 0 を保つ（research.md R4、FR-004/FR-005）
-- [ ] T009 [US2] quickstart.md シナリオ 3 を実施し、`packages/core/classifier.js` を一時的に壊すとチェックが非0で失敗し、`git checkout -- packages/core/classifier.js` で戻すと成功することを確認する
+- [X] T008 [US2] `app/src/smoke-test.js` で既存の4段階アサーション（createProject → createInbox の `classifiedTag === "DESIGN"` → routeInbox の `category === "design"` → listEntries に含まれる）を変更せずに維持し、成功時の出力 `Smoke test passed` と終了コード 0 を保つ（research.md R4、FR-004/FR-005）
+- [X] T009 [US2] quickstart.md シナリオ 3 を実施し、`packages/core/classifier.js` を一時的に壊すとチェックが非0で失敗し、`git checkout -- packages/core/classifier.js` で戻すと成功することを確認する
 
 **Checkpoint**: US1 + US2 で検証の意味を保ったまま本番保護が成立
 
@@ -77,8 +77,8 @@ description: "Task list for 001-isolate-smoke-test"
 
 **Independent Test**: quickstart.md シナリオ 2（実行後に `listenbuild-check-*` が 0 件）
 
-- [ ] T010 [US3] `app/src/smoke-test.js` で、一時ディレクトリ作成以降の処理全体を `try { … } finally { … }` で囲み、`finally` で `fs.rmSync(CheckSandbox.dir, { recursive: true, force: true })` を実行する。削除失敗は `console.warn` の警告のみとし、終了コードは検証結果に従う（research.md R2、contracts/check-command.md「一時領域の削除失敗」）
-- [ ] T011 [US3] quickstart.md シナリオ 2 を、成功実行後と T009 の失敗実行後の両方で実施し、一時データ 0 件を確認する
+- [X] T010 [US3] `app/src/smoke-test.js` で、一時ディレクトリ作成以降の処理全体を `try { … } finally { … }` で囲み、`finally` で `fs.rmSync(CheckSandbox.dir, { recursive: true, force: true })` を実行する。削除失敗は `console.warn` の警告のみとし、終了コードは検証結果に従う（research.md R2、contracts/check-command.md「一時領域の削除失敗」）
+- [X] T011 [US3] quickstart.md シナリオ 2 を、成功実行後と T009 の失敗実行後の両方で実施し、一時データ 0 件を確認する
 
 **Checkpoint**: 全ストーリー完了
 
@@ -86,8 +86,8 @@ description: "Task list for 001-isolate-smoke-test"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T012 [P] `HANDOFF.md` に本作業のセッション記録（実施内容・変更ファイル・残タスク「過去の Smoke Test 残骸データの掃除を判断」）を追記する（憲章 原則 V）
-- [ ] T013 `npm run check` の最終実行と `git status` で、変更が `app/src/smoke-test.js`・`HANDOFF.md`・`specs/001-isolate-smoke-test/` のみであり、`data/` と `vault/` に差分が無いことを確認する
+- [X] T012 [P] `HANDOFF.md` に本作業のセッション記録（実施内容・変更ファイル・残タスク「過去の Smoke Test 残骸データの掃除を判断」）を追記する（憲章 原則 V）
+- [X] T013 `npm run check` の最終実行と `git status` で、変更が `app/src/smoke-test.js`・`HANDOFF.md`・`specs/001-isolate-smoke-test/` のみであり、`data/` と `vault/` に差分が無いことを確認する
 
 ---
 
