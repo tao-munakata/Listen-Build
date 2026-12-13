@@ -567,6 +567,45 @@
   ],
   "auditLogs": [
     {
+      "id": "9577a348-081d-45fd-a4f2-591a0beee915",
+      "actor": "human",
+      "action": "vault.archive_orphan",
+      "targetType": "vault",
+      "targetId": "test",
+      "detail": {
+        "slug": "test",
+        "archivedTo": "_archive/test-20261213T225425Z",
+        "fileCount": 2
+      },
+      "createdAt": "2026-12-13T22:54:25.253Z"
+    },
+    {
+      "id": "47497024-e831-43ea-ae39-43c91d6b3aaf",
+      "actor": "human",
+      "action": "vault.archive_orphan",
+      "targetType": "vault",
+      "targetId": "aios-demo",
+      "detail": {
+        "slug": "aios-demo",
+        "archivedTo": "_archive/aios-demo-20261213T225425Z",
+        "fileCount": 13
+      },
+      "createdAt": "2026-12-13T22:54:25.252Z"
+    },
+    {
+      "id": "d03faf3f-329f-402a-a7aa-51be6d06b7b2",
+      "actor": "human",
+      "action": "vault.archive_orphan",
+      "targetType": "vault",
+      "targetId": "aaa",
+      "detail": {
+        "slug": "aaa",
+        "archivedTo": "_archive/aaa-20261213T225425Z",
+        "fileCount": 2
+      },
+      "createdAt": "2026-12-13T22:54:25.252Z"
+    },
+    {
       "id": "cff847f5-4986-49ea-8282-70061cdcf234",
       "actor": "human",
       "action": "project.delete",
