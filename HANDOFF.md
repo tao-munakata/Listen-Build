@@ -78,3 +78,13 @@
 - 検証：10回連続実行・環境変数指定時とも本番データ差分ゼロ、分類破壊時に失敗（exit 1）、一時データ残存ゼロ
 - 変更ファイル：app/src/smoke-test.js、HANDOFF.md、specs/001-isolate-smoke-test/
 - 残タスク：過去の Smoke Test 残骸（store.json 内の案件、`vault/projects/smoke-test-*`）の掃除を判断、Codex 連携追加、複数端末対応・本番デプロイ
+
+## 2026-12-14 セッション記録（002 案件削除時の Vault アーカイブ）
+- ブランチ `002-archive-project-vault`、仕様 `specs/002-archive-project-vault/`
+- 案件削除時に `vault/projects/<slug>/` を `vault/_archive/<slug>-<UTC日時>/` へ移動（移動失敗時は削除中止、store 書き込み失敗時はロールバック）。監査ログ・API 応答に `archivedTo`
+- 新規案件の slug 採番が既存 Vault フォルダも回避（古いファイルの混入を防止）
+- `scripts/archive-orphan-vaults.js`（既定は確認モード、`--apply` で孤立フォルダをアーカイブ）
+- 削除確認ダイアログの文言をアーカイブ前提に変更
+- スモークチェックに US1〜US3 の検証を追加（変異テストで3種の退行を検出できることを確認）
+- 変更ファイル：app/src/store.js、app/public/main.js、app/src/smoke-test.js、scripts/archive-orphan-vaults.js、README.md、RELEASE_NOTES.md、HANDOFF.md
+- 残タスク：複数端末対応・本番デプロイ（認証の仕様化から）、リリース時に version と RELEASE_NOTES の Unreleased を確定

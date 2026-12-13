@@ -98,6 +98,34 @@ Body:
 }
 ```
 
+## Project Delete & Vault Archive
+
+The `×` button next to a project in the sidebar deletes the project. Its entries and Inbox items are
+removed from the store, and its Markdown folder `vault/projects/{slug}/` is moved (not deleted) to
+`vault/_archive/{slug}-{YYYYMMDDTHHMMSSZ}/`. If the move fails, nothing is deleted.
+
+API:
+
+```text
+DELETE /api/projects/{projectRef}
+```
+
+Response:
+
+```json
+{ "ok": true, "slug": "test", "archivedTo": "_archive/test-20261214T061500Z" }
+```
+
+`archivedTo` is `null` when the project had no vault folder. The audit log entry `project.delete`
+records the same value. New projects never reuse a leftover vault folder name (e.g. `test` becomes `test-2`).
+
+Vault folders without a matching project (orphans) can be archived with:
+
+```bash
+node scripts/archive-orphan-vaults.js          # dry run: list orphans only
+node scripts/archive-orphan-vaults.js --apply  # move them to vault/_archive/
+```
+
 ## Audit Log
 
 Use the `監査` tab to inspect recent project activity, including Inbox creation, Gemini classification, routing, and entry creation.
