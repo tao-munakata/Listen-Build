@@ -1,6 +1,6 @@
 # Release Notes
 
-## Unreleased
+## v0.4.0 - 2026-12-14
 
 - Project delete now archives the project's vault folder to `vault/_archive/{slug}-{timestamp}/`
   instead of leaving it in `vault/projects/`; delete is aborted if the archive move fails.
@@ -9,6 +9,7 @@
 - New project slugs avoid existing vault folders, so old files never mix into a new project.
 - Added `scripts/archive-orphan-vaults.js` (dry run by default, `--apply` to archive orphan folders).
 - `npm run check` now runs in a temporary sandbox and never touches production data.
+- Development process: adopted Spec Kit (Claude Code + Codex), constitution v1.0.0, `AGENTS.md`.
 
 ## v0.3.0 - 2026-06-23
 
