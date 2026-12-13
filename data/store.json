@@ -1,28 +1,6 @@
 {
   "projects": [
     {
-      "id": "9d5ad19d-91b6-4c10-86db-97e72ebd8f72",
-      "name": "aaa",
-      "slug": "aaa",
-      "description": "aa",
-      "status": "active",
-      "owner": "",
-      "vaultPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aaa",
-      "createdAt": "2026-05-11T22:02:19.301Z",
-      "updatedAt": "2026-05-11T22:02:19.301Z"
-    },
-    {
-      "id": "7c146e06-97d8-4520-830b-8dd64f521561",
-      "name": "test",
-      "slug": "test",
-      "description": "test",
-      "status": "active",
-      "owner": "",
-      "vaultPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/test",
-      "createdAt": "2026-05-11T22:00:42.442Z",
-      "updatedAt": "2026-05-11T22:00:42.442Z"
-    },
-    {
       "id": "57442563-f141-412c-9817-a29f615eca6a",
       "name": "AIたまごっち",
       "slug": "ai",
@@ -65,17 +43,6 @@
       "vaultPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios",
       "createdAt": "2026-05-11T04:08:54.155Z",
       "updatedAt": "2026-05-11T04:08:54.155Z"
-    },
-    {
-      "id": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "name": "AI開発OS Demo",
-      "slug": "aios-demo",
-      "description": "このマシンで動く最初の案件",
-      "status": "active",
-      "owner": "",
-      "vaultPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo",
-      "createdAt": "2026-05-11T04:04:39.423Z",
-      "updatedAt": "2026-05-11T04:04:39.423Z"
     }
   ],
   "entries": [
@@ -260,42 +227,6 @@
       "updatedAt": "2026-05-11T08:12:11.458Z"
     },
     {
-      "id": "e17d6fa7-5473-412f-9b23-4b206234ca9a",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "category": "feature",
-      "title": "新しいUI機能の追加",
-      "bodyMarkdown": "GeminiからWebhookで投入。新しいUI機能を追加したい。",
-      "structured": {
-        "routedFromInbox": true,
-        "classificationReason": "ユーザーが既存のシステムに新しいUI機能を追加したいと明確に要求しているため、これは新機能の提案と判断されます。"
-      },
-      "priority": 5,
-      "status": "open",
-      "source": "gemini",
-      "sourceInboxId": "ca0c4197-d62b-4fb8-8afc-c3fae3dee282",
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/windows/5_feature/20260511T081027Z_ui.md",
-      "createdAt": "2026-05-11T08:10:27.188Z",
-      "updatedAt": "2026-05-11T08:10:27.188Z"
-    },
-    {
-      "id": "496dc5d2-d835-4e5a-a43b-232857d7fbf9",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "category": "requirement",
-      "title": "監査ログ画面の追加",
-      "bodyMarkdown": "ユーザーが各窓の変更履歴を時系列で追えるように、監査ログ画面を追加したい",
-      "structured": {
-        "routedFromInbox": true,
-        "classificationReason": "ユーザーが各窓の変更履歴を時系列で追跡できるように、監査ログ画面をシステムに追加する必要があるという要件です。"
-      },
-      "priority": 5,
-      "status": "open",
-      "source": "gemini",
-      "sourceInboxId": "29fae3d4-4538-473a-bd30-e537a7071460",
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/windows/2_requirement/20260511T081027Z_project-1778487027186.md",
-      "createdAt": "2026-05-11T08:10:27.186Z",
-      "updatedAt": "2026-05-11T08:10:27.186Z"
-    },
-    {
       "id": "50ebd4dd-262b-45a6-90ea-d29832e37eb0",
       "projectId": "9bbbe9df-90ec-40d5-87f9-469d0040bb99",
       "category": "version",
@@ -312,42 +243,6 @@
       "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios/windows/6_version/20260511T080148Z_aiai.md",
       "createdAt": "2026-05-11T08:01:48.103Z",
       "updatedAt": "2026-05-11T08:01:48.103Z"
-    },
-    {
-      "id": "f347826d-3537-4144-8632-5d6e8d1a374c",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "category": "design",
-      "title": "API設計を追加したい。DB schema と Docker 構成を整理する。",
-      "bodyMarkdown": "API設計を追加したい。DB schema と Docker 構成を整理する。",
-      "structured": {
-        "routedFromInbox": true,
-        "classificationReason": "Matched: api, db, docker, schema, 構成, 設計"
-      },
-      "priority": 5,
-      "status": "open",
-      "source": "chatgpt",
-      "sourceInboxId": "d477a234-0b30-42b5-a49d-de1afb39f08a",
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/windows/3_design/20260511T075544Z_apidb-schema-docker.md",
-      "createdAt": "2026-05-11T07:55:44.928Z",
-      "updatedAt": "2026-05-11T07:55:44.928Z"
-    },
-    {
-      "id": "1ab00e1a-206d-4e33-8db8-6963a7e4dea7",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "category": "feature",
-      "title": "AI Inboxタスク自動分類・優先順位付け機能",
-      "bodyMarkdown": "AIがInbox内のタスクや通知を開発フェーズや重要度に応じて自動分類・優先順位付けし、関連コードやデータ、推奨アクションを提示することで、開発者の迅速な意思決定と効率的なタスク処理を支援する。",
-      "structured": {
-        "routedFromInbox": true,
-        "classificationReason": "テキストは、AIがInbox内のタスクや通知を自動分類・優先順位付けし、関連情報を提供することで開発者を支援するという、システムに追加される新しい機能について具体的に説明しています。"
-      },
-      "priority": 5,
-      "status": "open",
-      "source": "gemini",
-      "sourceInboxId": "9915b033-6882-4c7c-b807-6d27ddc1c880",
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/windows/5_feature/20260511T075544Z_ai-inbox.md",
-      "createdAt": "2026-05-11T07:55:44.926Z",
-      "updatedAt": "2026-05-11T07:55:44.926Z"
     },
     {
       "id": "7b0e7869-952b-4631-a112-b05a6019544f",
@@ -420,21 +315,6 @@
       "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios/windows/1_idea/20260511T041154Z_ai.md",
       "createdAt": "2026-05-11T04:11:54.663Z",
       "updatedAt": "2026-05-11T04:11:54.663Z"
-    },
-    {
-      "id": "7658c5d5-42b1-4d9c-9fa0-a0ec3b0f15c0",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "category": "bug",
-      "title": "Inbox分類結果が表示されない",
-      "bodyMarkdown": "再現手順: Inboxに保存後、画面を更新しても分類タグが見えない。期待: BUG/FEATURE等のタグが見える。",
-      "structured": {},
-      "priority": 8,
-      "status": "in_progress",
-      "source": "cli",
-      "sourceInboxId": null,
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/windows/4_bug/20260511T040446Z_Inbox分類結果が表示されない.md",
-      "createdAt": "2026-05-11T04:04:46.909Z",
-      "updatedAt": "2026-05-11T09:14:10.582Z"
     }
   ],
   "inbox": [
@@ -540,23 +420,6 @@
       "classificationModel": "gemini-2.5-flash"
     },
     {
-      "id": "29fae3d4-4538-473a-bd30-e537a7071460",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "source": "test",
-      "sourceAi": "gemini",
-      "rawContent": "ユーザーが各窓の変更履歴を時系列で追えるように、監査ログ画面を追加したい",
-      "suggestedTitle": "監査ログ画面の追加",
-      "classifiedTag": "REQUIREMENT",
-      "suggestedCategory": "requirement",
-      "confidence": 0.98,
-      "classificationReason": "ユーザーが各窓の変更履歴を時系列で追跡できるように、監査ログ画面をシステムに追加する必要があるという要件です。",
-      "processingStatus": "done",
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/inbox/20260511T081010Z_gemini.md",
-      "createdAt": "2026-05-11T08:10:10.342Z",
-      "updatedAt": "2026-05-11T08:10:27.187Z",
-      "classificationModel": "gemini-2.5-flash"
-    },
-    {
       "id": "5532d566-d8a2-4738-b5f6-54924937292c",
       "projectId": "c10ac567-851c-47b1-ae31-1d0bded2812c",
       "source": "gemini-api",
@@ -657,23 +520,6 @@
       "classificationModel": "gemini-2.5-flash"
     },
     {
-      "id": "9915b033-6882-4c7c-b807-6d27ddc1c880",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "source": "gemini-api",
-      "sourceAi": "gemini",
-      "rawContent": "AIがInbox内のタスクや通知を開発フェーズや重要度に応じて自動分類・優先順位付けし、関連コードやデータ、推奨アクションを提示することで、開発者の迅速な意思決定と効率的なタスク処理を支援する。",
-      "classifiedTag": "FEATURE",
-      "suggestedCategory": "feature",
-      "confidence": 0.95,
-      "classificationReason": "テキストは、AIがInbox内のタスクや通知を自動分類・優先順位付けし、関連情報を提供することで開発者を支援するという、システムに追加される新しい機能について具体的に説明しています。",
-      "processingStatus": "done",
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/inbox/20260511T043757Z_gemini.md",
-      "createdAt": "2026-05-11T04:37:57.942Z",
-      "updatedAt": "2026-05-11T07:55:44.927Z",
-      "suggestedTitle": "AI Inboxタスク自動分類・優先順位付け機能",
-      "classificationModel": "gemini-2.5-flash"
-    },
-    {
       "id": "b8ed3919-4330-45aa-b713-4c2dbed38a01",
       "projectId": "9bbbe9df-90ec-40d5-87f9-469d0040bb99",
       "source": "ui",
@@ -687,23 +533,6 @@
       "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios/inbox/20260511T043201Z_gemini.md",
       "createdAt": "2026-05-11T04:32:01.107Z",
       "updatedAt": "2026-05-11T04:40:42.562Z"
-    },
-    {
-      "id": "ca0c4197-d62b-4fb8-8afc-c3fae3dee282",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "source": "webhook",
-      "sourceAi": "gemini",
-      "rawContent": "GeminiからWebhookで投入。新しいUI機能を追加したい。",
-      "classifiedTag": "FEATURE",
-      "suggestedCategory": "feature",
-      "confidence": 0.98,
-      "classificationReason": "ユーザーが既存のシステムに新しいUI機能を追加したいと明確に要求しているため、これは新機能の提案と判断されます。",
-      "processingStatus": "done",
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/inbox/20260511T042253Z_gemini.md",
-      "createdAt": "2026-05-11T04:22:53.795Z",
-      "updatedAt": "2026-05-11T08:10:27.188Z",
-      "suggestedTitle": "新しいUI機能の追加",
-      "classificationModel": "gemini-2.5-flash"
     },
     {
       "id": "1fc317b6-626d-43e9-88a9-91788fd431f9",
@@ -734,24 +563,42 @@
       "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios/inbox/20260511T041136Z_chatgpt.md",
       "createdAt": "2026-05-11T04:11:36.872Z",
       "updatedAt": "2026-05-11T04:11:54.664Z"
-    },
-    {
-      "id": "d477a234-0b30-42b5-a49d-de1afb39f08a",
-      "projectId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
-      "source": "cli",
-      "sourceAi": "chatgpt",
-      "rawContent": "API設計を追加したい。DB schema と Docker 構成を整理する。",
-      "classifiedTag": "DESIGN",
-      "suggestedCategory": "design",
-      "confidence": 0.95,
-      "classificationReason": "Matched: api, db, docker, schema, 構成, 設計",
-      "processingStatus": "done",
-      "markdownPath": "/Users/tao/Documents/Codex/2026-05-11/files-mentioned-by-the-user-ai/AI-Development-OS/vault/projects/aios-demo/inbox/20260511T040446Z_chatgpt.md",
-      "createdAt": "2026-05-11T04:04:46.617Z",
-      "updatedAt": "2026-05-11T07:55:44.928Z"
     }
   ],
   "auditLogs": [
+    {
+      "id": "cff847f5-4986-49ea-8282-70061cdcf234",
+      "actor": "human",
+      "action": "project.delete",
+      "targetType": "project",
+      "targetId": "28110d2d-70f3-4efa-afeb-5ade2620339e",
+      "detail": {
+        "slug": "aios-demo"
+      },
+      "createdAt": "2026-06-23T01:21:37.564Z"
+    },
+    {
+      "id": "c3b31a0f-38b4-4a03-917c-4a95f47e4af9",
+      "actor": "human",
+      "action": "project.delete",
+      "targetType": "project",
+      "targetId": "7c146e06-97d8-4520-830b-8dd64f521561",
+      "detail": {
+        "slug": "test"
+      },
+      "createdAt": "2026-06-23T01:21:29.195Z"
+    },
+    {
+      "id": "d83953d0-7ff1-4e0d-81ba-5beac00d3459",
+      "actor": "human",
+      "action": "project.delete",
+      "targetType": "project",
+      "targetId": "9d5ad19d-91b6-4c10-86db-97e72ebd8f72",
+      "detail": {
+        "slug": "aaa"
+      },
+      "createdAt": "2026-06-23T01:21:25.517Z"
+    },
     {
       "id": "086da230-ad0f-4404-9168-02854df37dfe",
       "actor": "human",
