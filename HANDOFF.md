@@ -88,3 +88,6 @@
 - スモークチェックに US1〜US3 の検証を追加（変異テストで3種の退行を検出できることを確認）
 - 変更ファイル：app/src/store.js、app/public/main.js、app/src/smoke-test.js、scripts/archive-orphan-vaults.js、README.md、RELEASE_NOTES.md、HANDOFF.md
 - 残タスク：複数端末対応・本番デプロイ（認証の仕様化から）、リリース時に version と RELEASE_NOTES の Unreleased を確定
+- 画面確認（quickstart シナリオ 2）完了：案件「archive-demo」を作成→Inbox 1件→サイドバー×で削除。
+  確認ダイアログにアーカイブ文言、`vault/_archive/archive-demo-<日時>/` に3ファイル移動、監査ログ `project.delete` に `archivedTo` を確認。
+  確認用データ（アーカイブフォルダ・store.json の監査ログ3件）は確認後に元へ戻した
