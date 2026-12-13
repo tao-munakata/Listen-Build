@@ -1,50 +1,94 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# ListenBuild（AI Development OS）Constitution
+
+ListenBuild は「課題を聞いて、その場でアプリを作成し提供する」ための開発支援ツールである。
+複数の AI（ChatGPT / Gemini / Codex / Claude 等）の出力を Inbox に集約し、
+6つのウィンドウ（idea / requirement / design / bug / feature / version）へ整理して、
+設計書・CHANGELOG・スプリントボードまでを一元管理する。
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. ローカルファースト & データ保全
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- 正となるデータは `data/store.json` と `vault/projects/` の Markdown である。外部サービスが
+  停止していてもアプリは起動し、既存データの閲覧・編集ができなければならない（MUST）。
+- データを書き換える処理は、途中で失敗しても既存データを壊さない方式（一時ファイル→置換など）で
+  実装しなければならない（MUST）。
+- 削除など取り消せない操作は、UI で確認を取り、監査ログに記録しなければならない（MUST）。
+- データ形式（store.json のスキーマ）を変更する場合は、既存データを読み込める移行手順を
+  同じ変更に含めなければならない（MUST）。
+- テストやスモークチェックは本番データ（`data/store.json`、`vault/`）を汚してはならない
+  （MUST NOT）。`AI_DEV_OS_DATA` / `AI_DEV_OS_VAULT` で一時ディレクトリを指定して実行する。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+理由: 個人の開発記録が唯一の資産であり、失ったデータは再生成できないため。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. 依存最小・シンプル
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- ランタイムは Node.js（>=20）の標準モジュールのみで動作させる。npm 依存の追加は、
+  plan.md に「標準モジュールでは実現できない理由」を記載した場合に限る（MUST）。
+- フロントエンドはビルド工程なしの素の HTML / CSS / JavaScript（`app/public/`）を維持する。
+- 今必要でない抽象化・設定項目・サービス分割は作らない（YAGNI）。`docker-compose.yml` の
+  Postgres / Redis は将来構想であり、仕様で明示的に採用が決まるまで必須依存にしてはならない。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+理由: 少人数・短時間での再開と保守を可能にし、どの AI エージェントでも全体を読める規模に保つため。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. AIは提案、人間が決定
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- AI（Gemini 等）による分類・要約・推薦は「提案」として保存し、人間が確認・変更できる形で
+  表示しなければならない（MUST）。
+- 自動振り分けは信頼度のしきい値（既定 0.8）以上に限り、しきい値は API で指定可能とする。
+- AI が実行した操作はすべて監査ログに記録し、入力元（`sourceAi`）を追跡できなければならない（MUST）。
+- AI API キーが未設定・API が失敗した場合も、ルールベース分類と手動操作で業務が継続できること（MUST）。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+理由: AI の誤分類で開発記録が意図せず書き換わることを防ぎ、判断の責任を人間に残すため。
+
+### IV. 検証可能な変更
+
+- `npm run check` は常に成功しなければならない（MUST）。新しい機能・API を追加したら、
+  その正常系を確認するアサーションをチェックに追加する。
+- バグ修正では、再現する確認手順またはテストを先に用意し、修正後に通ることを確認する。
+- UI の変更は、ブラウザで実際に操作して確認した手順を tasks.md または HANDOFF.md に記録する。
+- API の追加・変更は README.md の API 一覧に反映しなければならない（MUST）。
+
+理由: 「動いたはず」ではなく、次の作業者（人・AI）が同じ方法で確認できる状態を保つため。
+
+### V. 仕様駆動とトレーサビリティ
+
+- 新機能・仕様変更は Spec Kit の流れ（specify → plan → tasks → implement）で進め、
+  `specs/` 配下の成果物を正とする。Claude Code と Codex は同じ仕様ファイルを参照する。
+- バージョンは SemVer とし、リリース時に `package.json`・`RELEASE_NOTES.md` を同時に更新する。
+- 作業セッションの終わりに `HANDOFF.md` へ実施内容・変更ファイル・残タスクを追記する。
+
+理由: 複数の AI と人が断続的に開発しても、意図と経緯を失わずに再開できるようにするため。
+
+## 技術・セキュリティ制約
+
+- 秘密情報（`GEMINI_API_KEY`、`AI_DEV_OS_WEBHOOK_TOKEN` 等）は `.env` で管理し、リポジトリに
+  コミットしてはならない（MUST NOT）。`.env.example` には空値またはダミー値のみを置く。
+- Webhook エンドポイントはトークン（`x-ai-dev-os-token`）で保護できる状態を維持する。
+- ローカル（localhost）以外へ公開する前に、認証とアクセス制御を仕様化し実装しなければならない
+  （MUST）。複数端末対応はこの条件を満たしてから行う。
+- VPS へのデプロイは共用サーバー（nginx リバースプロキシ配下の Docker コンテナ）を前提とし、
+  他のサブドメインのサービスを停止・変更しない手順で行う（MUST）。
+- エラー時は利用者にわかる日本語メッセージを返し、サーバー側には原因を追えるログを残す。
+
+## 開発ワークフロー
+
+- 1機能 = 1つのフィーチャーブランチ（Spec Kit の採番ブランチ）で作業し、タスク単位でコミットする。
+- 大きな変更・データ移行の前には、Git タグまたはバックアップブランチで復元点を作る。
+- GitHub への push、本番デプロイ、DNS 変更など外部に影響する操作は、実行前に必ず人間の承認を得る（MUST）。
+- `/speckit-analyze` で spec / plan / tasks の整合を確認してから `/speckit-implement` に進むことを推奨する。
+- マージ前の確認項目: `npm run check` 成功、README/RELEASE_NOTES/HANDOFF の更新、
+  本憲章の各原則への適合。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- 本憲章は ListenBuild の開発における他のすべての慣習・指示より優先する。
+- 改定は本ファイルへの変更として提案し、理由・影響範囲・必要な移行作業を記載したうえで、
+  プロジェクトオーナーの承認を得て反映する。
+- バージョニング: 原則の削除・再定義は MAJOR、原則・節の追加や大幅な拡張は MINOR、
+  文言の明確化・誤字修正は PATCH とする。
+- `/speckit-plan` の Constitution Check で各原則への適合を確認し、違反がある場合は
+  plan.md の Complexity Tracking に理由と代替案を記載しなければならない（MUST）。
+- 実行時の作業ガイドは `README.md` と `HANDOFF.md` を参照する。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-14 | **Last Amended**: 2026-12-14
