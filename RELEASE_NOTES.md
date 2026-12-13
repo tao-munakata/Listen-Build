@@ -1,5 +1,15 @@
 # Release Notes
 
+## Unreleased
+
+- Project delete now archives the project's vault folder to `vault/_archive/{slug}-{timestamp}/`
+  instead of leaving it in `vault/projects/`; delete is aborted if the archive move fails.
+- Delete confirmation dialog explains the archive behavior; `DELETE /api/projects/{projectRef}`
+  returns `archivedTo`, also recorded in the `project.delete` audit log.
+- New project slugs avoid existing vault folders, so old files never mix into a new project.
+- Added `scripts/archive-orphan-vaults.js` (dry run by default, `--apply` to archive orphan folders).
+- `npm run check` now runs in a temporary sandbox and never touches production data.
+
 ## v0.3.0 - 2026-06-23
 
 - Added due date and owner fields to entries.
